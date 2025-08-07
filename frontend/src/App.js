@@ -12,7 +12,7 @@ const RingButtons = () => {
 
   const ringData = [
     { id: 1, text: "KONSTRUKTION &\nENTWICKLUNG" },
-    { id: 2, text: "FERTIGUNGSMÖGLICHKEITEN" },
+    { id: 2, text: "FERTIGUNGS\nMÖGLICHKEITEN" },
     { id: 3, text: "PORTFOLIO" }
   ];
 
