@@ -64,7 +64,7 @@
 /* Ring Wrapper - Individual ring container */
 .ring-wrapper {
   width: 100%;
-  max-width: clamp(300px, 40vw, 700px); /* Double the size on desktop */
+  max-width: clamp(280px, 32vw, 550px); /* Reduced size to fit all three in viewport */
   aspect-ratio: 1;
   position: relative;
   cursor: pointer;
