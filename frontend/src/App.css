@@ -1,38 +1,251 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Six+Caps:wght@400&display=swap');
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .App {
-    text-align: center;
+  text-align: center;
+  min-height: 100vh;
+  background: #111;
+  color: white;
 }
 
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Ring Container - Main responsive wrapper */
+.ring-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #111;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Responsive Grid Layout */
+.ring-grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: 100%;
+  max-width: 1400px;
+  place-items: center;
+  
+  /* Desktop: 3 columns */
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Ring Wrapper - Individual ring container */
+.ring-wrapper {
+  width: 100%;
+  max-width: clamp(200px, 25vw, 350px);
+  aspect-ratio: 1;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
-.App-link {
-    color: #61dafb;
+.ring-wrapper:hover {
+  transform: scale(1.05);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* SVG Styles */
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+/* Ring Elements */
+.outer-ring,
+.inner-ring {
+  fill: none;
+  stroke: white;
+  stroke-width: clamp(4, 1vw, 8);
+  transition: stroke-width 0.3s ease;
+}
+
+.fill-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: clamp(6, 1.5vw, 12);
+  stroke-dasharray: 3 6;
+  stroke-dashoffset: 500;
+  transition: stroke-dashoffset 1s ease, stroke 0.3s ease;
+}
+
+/* Active state animations */
+.ring-wrapper.active .fill-ring,
+.ring-wrapper:hover .fill-ring {
+  stroke-dashoffset: 0;
+  stroke: rgba(255, 255, 255, 0.9);
+}
+
+.ring-wrapper:hover .outer-ring,
+.ring-wrapper:hover .inner-ring {
+  stroke: rgba(255, 255, 255, 1);
+  stroke-width: clamp(5, 1.2vw, 10);
+}
+
+/* Circular Text Styles */
+.circular-text {
+  font-family: 'Six Caps', sans-serif;
+  font-size: clamp(16px, 2.5vw, 28px);
+  fill: white;
+  letter-spacing: clamp(1px, 0.2vw, 3px);
+  text-transform: uppercase;
+  transition: font-size 0.3s ease, fill 0.3s ease;
+  font-weight: 400;
+}
+
+.ring-wrapper:hover .circular-text {
+  font-size: clamp(18px, 2.8vw, 32px);
+  fill: rgba(255, 255, 255, 1);
+}
+
+/* Tablet Landscape: 2 columns */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+  .ring-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  
+  .ring-wrapper {
+    max-width: clamp(220px, 30vw, 400px);
+  }
+}
+
+/* Tablet Portrait: 2 columns, smaller */
+@media screen and (max-width: 768px) and (min-width: 481px) {
+  .ring-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  
+  .ring-wrapper {
+    max-width: clamp(180px, 35vw, 280px);
+  }
+  
+  .ring-container {
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+}
+
+/* Mobile: Single column */
+@media screen and (max-width: 480px) {
+  .ring-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 6vw, 2rem);
+  }
+  
+  .ring-wrapper {
+    max-width: clamp(200px, 60vw, 300px);
+  }
+  
+  .ring-container {
+    padding: clamp(1rem, 4vw, 2rem);
+  }
+  
+  .circular-text {
+    font-size: clamp(14px, 4vw, 24px);
+    letter-spacing: clamp(1px, 0.3vw, 2px);
+  }
+  
+  .ring-wrapper:hover .circular-text {
+    font-size: clamp(16px, 4.5vw, 28px);
+  }
+}
+
+/* Ultra-wide screens */
+@media screen and (min-width: 1400px) {
+  .ring-grid {
+    gap: 4rem;
+  }
+  
+  .ring-wrapper {
+    max-width: 380px;
+  }
+}
+
+/* Small mobile devices */
+@media screen and (max-width: 320px) {
+  .ring-wrapper {
+    max-width: clamp(150px, 70vw, 250px);
+  }
+  
+  .circular-text {
+    font-size: clamp(12px, 5vw, 20px);
+  }
+  
+  .ring-container {
+    padding: 0.75rem;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+  .ring-container {
+    padding: clamp(0.5rem, 2vh, 1.5rem);
+  }
+  
+  .ring-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 3vh, 2rem);
+  }
+  
+  .ring-wrapper {
+    max-width: clamp(120px, 20vh, 200px);
+  }
+  
+  .circular-text {
+    font-size: clamp(12px, 2.5vh, 20px);
+  }
+}
+
+/* High-resolution displays */
+@media screen and (min-resolution: 2dppx) {
+  .ring-svg {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+  }
+}
+
+/* Accessibility - Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ring-wrapper,
+  .fill-ring,
+  .circular-text,
+  .outer-ring,
+  .inner-ring {
+    transition: none;
+  }
+  
+  .ring-wrapper:hover {
+    transform: none;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.ring-wrapper:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .ring-wrapper:hover {
+    transform: none;
+  }
+  
+  .ring-wrapper:active {
+    transform: scale(0.95);
+  }
+  
+  .ring-wrapper:active .fill-ring {
+    stroke-dashoffset: 0;
+    stroke: rgba(255, 255, 255, 0.9);
+  }
 }
