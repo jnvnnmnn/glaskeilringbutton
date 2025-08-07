@@ -190,10 +190,10 @@
   }
 }
 
-/* Tablet Portrait: 2 columns, smaller */
+/* Tablet Portrait: Keep triangle layout but smaller */
 @media screen and (max-width: 768px) and (min-width: 481px) {
   .ring-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: clamp(2rem, 5vw, 3rem);
   }
   
@@ -203,6 +203,10 @@
   
   .ring-container {
     padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  
+  .ring-wrapper:nth-child(3) {
+    margin-top: clamp(1rem, 3vw, 2rem);
   }
   
   .center-text {
