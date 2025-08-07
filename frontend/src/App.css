@@ -223,6 +223,7 @@
 @media screen and (max-width: 480px) {
   .ring-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
     gap: clamp(1.5rem, 8vw, 2.5rem);
   }
   
@@ -232,6 +233,12 @@
   
   .ring-container {
     padding: clamp(1rem, 5vw, 2rem);
+  }
+  
+  /* Reset third ring positioning for mobile */
+  .ring-wrapper:nth-child(3) {
+    grid-column: 1;
+    margin-top: 0;
   }
   
   .center-text {
