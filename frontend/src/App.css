@@ -93,16 +93,17 @@
 /* Circular Text Styles */
 .circular-text {
   font-family: 'Six Caps', sans-serif;
-  font-size: clamp(16px, 2.5vw, 28px);
+  font-size: clamp(18px, 3vw, 32px);
   fill: white;
-  letter-spacing: clamp(1px, 0.2vw, 3px);
+  letter-spacing: clamp(2px, 0.3vw, 4px);
   text-transform: uppercase;
   transition: font-size 0.3s ease, fill 0.3s ease;
   font-weight: 400;
+  dominant-baseline: middle;
 }
 
 .ring-wrapper:hover .circular-text {
-  font-size: clamp(18px, 2.8vw, 32px);
+  font-size: clamp(20px, 3.5vw, 36px);
   fill: rgba(255, 255, 255, 1);
 }
 
