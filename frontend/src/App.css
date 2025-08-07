@@ -147,23 +147,25 @@
   text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
   transition: all 0.4s ease;
   z-index: 2;
-  max-width: 80%;
+  max-width: 85%;
   word-wrap: break-word;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .text-line {
   display: block;
   margin: clamp(2px, 0.5vw, 6px) 0;
+  white-space: nowrap;
 }
 
 .ring-wrapper:hover .center-text,
 .ring-wrapper.active .center-text {
   color: rgba(255, 255, 255, 1);
-  font-size: clamp(16px, 3.5vw, 38px);
   text-shadow: 
     0 0 15px rgba(0, 255, 255, 0.6),
     0 0 30px rgba(0, 200, 255, 0.4);
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: translate(-50%, -50%);
 }
 
 /* Tablet Landscape: 2 columns */
