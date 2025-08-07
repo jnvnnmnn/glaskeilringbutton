@@ -294,12 +294,19 @@
   }
   
   .ring-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
     gap: clamp(1.5rem, 4vh, 3rem);
   }
   
   .ring-wrapper {
     max-width: clamp(150px, 25vh, 300px);
+  }
+  
+  /* Reset third ring for landscape - back to horizontal layout */
+  .ring-wrapper:nth-child(3) {
+    grid-column: auto;
+    margin-top: 0;
   }
   
   .center-text {
