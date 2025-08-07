@@ -11,7 +11,7 @@ const RingButtons = () => {
   const [autoAnimationIndex, setAutoAnimationIndex] = useState(null);
 
   const ringData = [
-    { id: 1, text: "Konstruktion & Entwicklung" },
+    { id: 1, text: "Konstruktion &\nEntwicklung" },
     { id: 2, text: "Fertigungsmöglichkeiten" },
     { id: 3, text: "Portfolio" }
   ];
@@ -20,8 +20,8 @@ const RingButtons = () => {
     ringData.forEach((_, index) => {
       setTimeout(() => {
         setAutoAnimationIndex(index);
-        setTimeout(() => setAutoAnimationIndex(null), 2000);
-      }, index * 1000);
+        setTimeout(() => setAutoAnimationIndex(null), 3000);
+      }, index * 1200);
     });
   }, []);
 
@@ -33,7 +33,7 @@ const RingButtons = () => {
       clearTimeout(timeout);
       timeout = setTimeout(() => {
         if (isVisible) triggerAutoAnimation();
-      }, 7000);
+      }, 8000);
     };
 
     const handleVisibilityChange = (entries) => {
@@ -88,30 +88,63 @@ const RingButtons = () => {
             onMouseEnter={() => handleMouseEnter(index)}
             onMouseLeave={handleMouseLeave}
           >
-            <svg 
-              className="ring-svg" 
-              viewBox="0 0 600 600" 
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <defs>
-                <path 
-                  id={`circlePath${ring.id}`} 
-                  d="M300,300 m-115,0 a115,115 0 1,1 230,0 a115,115 0 1,1 -230,0" 
+            <div className="ring-content">
+              <svg 
+                className="ring-svg" 
+                viewBox="0 0 600 600" 
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs>
+                  <linearGradient id={`fillGradient${ring.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="rgba(0, 255, 255, 0.9)" />
+                    <stop offset="50%" stopColor="rgba(0, 150, 255, 0.8)" />
+                    <stop offset="100%" stopColor="rgba(255, 255, 255, 0.9)" />
+                  </linearGradient>
+                  <linearGradient id={`glowGradient${ring.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="rgba(0, 255, 255, 1)" />
+                    <stop offset="50%" stopColor="rgba(0, 200, 255, 1)" />
+                    <stop offset="100%" stopColor="rgba(255, 255, 255, 1)" />
+                  </linearGradient>
+                  <filter id={`glow${ring.id}`}>
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge> 
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                
+                {/* Background rings */}
+                <circle className="background-ring" cx="300" cy="300" r="130" />
+                <circle className="background-ring" cx="300" cy="300" r="100" />
+                
+                {/* Animated fill ring */}
+                <circle 
+                  className="fill-ring" 
+                  cx="300" 
+                  cy="300" 
+                  r="115" 
+                  stroke={`url(#fillGradient${ring.id})`}
+                  filter={`url(#glow${ring.id})`}
                 />
-              </defs>
-              <circle className="outer-ring" cx="300" cy="300" r="130" />
-              <circle className="inner-ring" cx="300" cy="300" r="100" />
-              <circle className="fill-ring" cx="300" cy="300" r="115" />
-              <text className="circular-text">
-                <textPath 
-                  href={`#circlePath${ring.id}`} 
-                  startOffset="50%" 
-                  textAnchor="middle"
-                >
-                  {ring.text}
-                </textPath>
-              </text>
-            </svg>
+                
+                {/* Outer glow ring */}
+                <circle 
+                  className="outer-glow-ring" 
+                  cx="300" 
+                  cy="300" 
+                  r="130" 
+                  stroke={`url(#glowGradient${ring.id})`}
+                />
+              </svg>
+              
+              {/* Centered text */}
+              <div className="center-text">
+                {ring.text.split('\n').map((line, idx) => (
+                  <div key={idx} className="text-line">{line}</div>
+                ))}
+              </div>
+            </div>
           </div>
         ))}
       </div>

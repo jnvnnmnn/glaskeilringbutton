@@ -1,5 +1,5 @@
 /* Import Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Six+Caps:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Six+Caps:wght@400&display=swap');
 
 /* Reset and base styles */
 * {
@@ -11,7 +11,7 @@
 .App {
   text-align: center;
   min-height: 100vh;
-  background: #111;
+  background: #0a0a0a;
   color: white;
 }
 
@@ -21,17 +21,33 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(1rem, 4vw, 3rem);
-  background: #111;
+  padding: clamp(1rem, 4vw, 4rem);
+  background: radial-gradient(ellipse at center, #0f0f1a 0%, #050505 100%);
+  position: relative;
+}
+
+.ring-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(0, 150, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
 }
 
 /* Responsive Grid Layout */
 .ring-grid {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(2rem, 6vw, 5rem);
   width: 100%;
-  max-width: 1400px;
+  max-width: 1600px;
   place-items: center;
+  z-index: 1;
+  position: relative;
   
   /* Desktop: 3 columns */
   grid-template-columns: repeat(3, 1fr);
@@ -40,15 +56,25 @@
 /* Ring Wrapper - Individual ring container */
 .ring-wrapper {
   width: 100%;
-  max-width: clamp(200px, 25vw, 350px);
+  max-width: clamp(300px, 35vw, 700px); /* Double the size on desktop */
   aspect-ratio: 1;
   position: relative;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .ring-wrapper:hover {
-  transform: scale(1.05);
+  transform: scale(1.08) rotate(0.5deg);
+}
+
+/* Ring Content Container */
+.ring-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* SVG Styles */
@@ -56,66 +82,99 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-/* Ring Elements */
-.outer-ring,
-.inner-ring {
+/* Background Ring Elements */
+.background-ring {
   fill: none;
-  stroke: white;
-  stroke-width: clamp(4, 1vw, 8);
-  transition: stroke-width 0.3s ease;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: clamp(2, 0.5vw, 4);
+  transition: all 0.4s ease;
 }
 
+.ring-wrapper:hover .background-ring {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: clamp(3, 0.7vw, 6);
+}
+
+/* Futuristic Fill Ring */
 .fill-ring {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.6);
-  stroke-width: clamp(6, 1.5vw, 12);
-  stroke-dasharray: 3 6;
-  stroke-dashoffset: 500;
-  transition: stroke-dashoffset 1s ease, stroke 0.3s ease;
+  stroke-width: clamp(8, 2vw, 16);
+  stroke-linecap: round;
+  stroke-dasharray: 0 1000;
+  transition: stroke-dasharray 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0.9;
 }
 
 /* Active state animations */
 .ring-wrapper.active .fill-ring,
 .ring-wrapper:hover .fill-ring {
-  stroke-dashoffset: 0;
-  stroke: rgba(255, 255, 255, 0.9);
+  stroke-dasharray: 722 1000; /* Circumference of circle with r=115 ≈ 722 */
+  opacity: 1;
 }
 
-.ring-wrapper:hover .outer-ring,
-.ring-wrapper:hover .inner-ring {
-  stroke: rgba(255, 255, 255, 1);
-  stroke-width: clamp(5, 1.2vw, 10);
+/* Outer Glow Ring */
+.outer-glow-ring {
+  fill: none;
+  stroke-width: clamp(1, 0.3vw, 2);
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
 
-/* Circular Text Styles */
-.circular-text {
-  font-family: 'Six Caps', sans-serif;
-  font-size: clamp(18px, 3vw, 32px);
-  fill: white;
-  letter-spacing: clamp(2px, 0.3vw, 4px);
+.ring-wrapper.active .outer-glow-ring,
+.ring-wrapper:hover .outer-glow-ring {
+  opacity: 0.8;
+}
+
+/* Center Text Styles */
+.center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(14px, 3vw, 32px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
   text-transform: uppercase;
-  transition: font-size 0.3s ease, fill 0.3s ease;
-  font-weight: 400;
-  dominant-baseline: middle;
+  letter-spacing: clamp(1px, 0.3vw, 3px);
+  line-height: 1.2;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+  transition: all 0.4s ease;
+  z-index: 2;
+  max-width: 80%;
+  word-wrap: break-word;
 }
 
-.ring-wrapper:hover .circular-text {
-  font-size: clamp(20px, 3.5vw, 36px);
-  fill: rgba(255, 255, 255, 1);
+.text-line {
+  display: block;
+  margin: clamp(2px, 0.5vw, 6px) 0;
+}
+
+.ring-wrapper:hover .center-text,
+.ring-wrapper.active .center-text {
+  color: rgba(255, 255, 255, 1);
+  font-size: clamp(16px, 3.5vw, 38px);
+  text-shadow: 
+    0 0 15px rgba(0, 255, 255, 0.6),
+    0 0 30px rgba(0, 200, 255, 0.4);
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
 /* Tablet Landscape: 2 columns */
 @media screen and (max-width: 1024px) and (min-width: 769px) {
   .ring-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: clamp(2rem, 5vw, 4rem);
+    gap: clamp(2.5rem, 6vw, 4rem);
   }
   
   .ring-wrapper {
-    max-width: clamp(220px, 30vw, 400px);
+    max-width: clamp(350px, 40vw, 500px);
   }
 }
 
@@ -123,15 +182,24 @@
 @media screen and (max-width: 768px) and (min-width: 481px) {
   .ring-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: clamp(1.5rem, 4vw, 2.5rem);
+    gap: clamp(2rem, 5vw, 3rem);
   }
   
   .ring-wrapper {
-    max-width: clamp(180px, 35vw, 280px);
+    max-width: clamp(250px, 45vw, 350px);
   }
   
   .ring-container {
-    padding: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  
+  .center-text {
+    font-size: clamp(12px, 4vw, 24px);
+  }
+  
+  .ring-wrapper:hover .center-text,
+  .ring-wrapper.active .center-text {
+    font-size: clamp(14px, 4.5vw, 28px);
   }
 }
 
@@ -139,77 +207,89 @@
 @media screen and (max-width: 480px) {
   .ring-grid {
     grid-template-columns: 1fr;
-    gap: clamp(1rem, 6vw, 2rem);
+    gap: clamp(1.5rem, 8vw, 2.5rem);
   }
   
   .ring-wrapper {
-    max-width: clamp(200px, 60vw, 300px);
+    max-width: clamp(200px, 70vw, 320px);
   }
   
   .ring-container {
-    padding: clamp(1rem, 4vw, 2rem);
+    padding: clamp(1rem, 5vw, 2rem);
   }
   
-  .circular-text {
-    font-size: clamp(16px, 5vw, 28px);
-    letter-spacing: clamp(1px, 0.4vw, 3px);
+  .center-text {
+    font-size: clamp(11px, 5vw, 20px);
+    letter-spacing: clamp(0.5px, 0.2vw, 2px);
   }
   
-  .ring-wrapper:hover .circular-text {
-    font-size: clamp(18px, 5.5vw, 32px);
+  .ring-wrapper:hover .center-text,
+  .ring-wrapper.active .center-text {
+    font-size: clamp(13px, 5.5vw, 24px);
   }
 }
 
 /* Ultra-wide screens */
 @media screen and (min-width: 1400px) {
   .ring-grid {
-    gap: 4rem;
+    gap: 6rem;
   }
   
   .ring-wrapper {
-    max-width: 380px;
+    max-width: 750px; /* Even bigger on ultra-wide */
+  }
+  
+  .center-text {
+    font-size: clamp(28px, 2.5vw, 42px);
+  }
+  
+  .ring-wrapper:hover .center-text,
+  .ring-wrapper.active .center-text {
+    font-size: clamp(32px, 3vw, 48px);
   }
 }
 
 /* Small mobile devices */
 @media screen and (max-width: 320px) {
   .ring-wrapper {
-    max-width: clamp(150px, 70vw, 250px);
+    max-width: clamp(180px, 85vw, 280px);
   }
   
-  .circular-text {
-    font-size: clamp(14px, 6vw, 24px);
+  .center-text {
+    font-size: clamp(10px, 6vw, 18px);
   }
   
   .ring-container {
-    padding: 0.75rem;
+    padding: 1rem;
   }
 }
 
 /* Landscape orientation adjustments */
 @media screen and (max-height: 600px) and (orientation: landscape) {
   .ring-container {
-    padding: clamp(0.5rem, 2vh, 1.5rem);
+    padding: clamp(1rem, 3vh, 2rem);
   }
   
   .ring-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1rem, 3vh, 2rem);
+    gap: clamp(1.5rem, 4vh, 3rem);
   }
   
   .ring-wrapper {
-    max-width: clamp(120px, 20vh, 200px);
+    max-width: clamp(150px, 25vh, 300px);
   }
   
-  .circular-text {
-    font-size: clamp(14px, 3vh, 24px);
+  .center-text {
+    font-size: clamp(10px, 3vh, 18px);
   }
 }
 
 /* High-resolution displays */
 @media screen and (min-resolution: 2dppx) {
-  .ring-svg {
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+  .center-text {
+    text-shadow: 
+      0 0 8px rgba(0, 255, 255, 0.4),
+      0 0 16px rgba(0, 200, 255, 0.2);
   }
 }
 
@@ -217,21 +297,26 @@
 @media (prefers-reduced-motion: reduce) {
   .ring-wrapper,
   .fill-ring,
-  .circular-text,
-  .outer-ring,
-  .inner-ring {
+  .center-text,
+  .background-ring,
+  .outer-glow-ring {
     transition: none;
   }
   
   .ring-wrapper:hover {
     transform: none;
   }
+  
+  .ring-wrapper:hover .center-text,
+  .ring-wrapper.active .center-text {
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* Focus styles for keyboard navigation */
 .ring-wrapper:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 4px;
+  outline: 2px solid rgba(0, 255, 255, 0.8);
+  outline-offset: 8px;
   border-radius: 50%;
 }
 
@@ -246,7 +331,14 @@
   }
   
   .ring-wrapper:active .fill-ring {
-    stroke-dashoffset: 0;
-    stroke: rgba(255, 255, 255, 0.9);
+    stroke-dasharray: 722 1000;
+    opacity: 1;
+  }
+  
+  .ring-wrapper:active .center-text {
+    color: rgba(255, 255, 255, 1);
+    text-shadow: 
+      0 0 15px rgba(0, 255, 255, 0.6),
+      0 0 30px rgba(0, 200, 255, 0.4);
   }
 }
