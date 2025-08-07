@@ -174,15 +174,19 @@
   transform: translate(-50%, -50%);
 }
 
-/* Tablet Landscape: 2 columns */
+/* Tablet Landscape: Keep triangle layout */
 @media screen and (max-width: 1024px) and (min-width: 769px) {
   .ring-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: clamp(2.5rem, 6vw, 4rem);
   }
   
   .ring-wrapper {
     max-width: clamp(350px, 40vw, 500px);
+  }
+  
+  .ring-wrapper:nth-child(3) {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
   }
 }
 
