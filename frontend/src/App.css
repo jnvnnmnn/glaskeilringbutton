@@ -178,7 +178,7 @@
   }
   
   .circular-text {
-    font-size: clamp(12px, 5vw, 20px);
+    font-size: clamp(14px, 6vw, 24px);
   }
   
   .ring-container {
