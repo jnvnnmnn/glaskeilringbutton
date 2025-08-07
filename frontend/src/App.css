@@ -227,7 +227,7 @@
   
   .ring-wrapper:hover .center-text,
   .ring-wrapper.active .center-text {
-    font-size: clamp(13px, 5.5vw, 24px);
+    font-size: clamp(11px, 5vw, 20px);
   }
 }
 
