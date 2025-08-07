@@ -42,7 +42,7 @@
 /* Responsive Grid Layout */
 .ring-grid {
   display: grid;
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
   width: 100%;
   max-width: 1600px;
   place-items: center;
@@ -58,7 +58,7 @@
 .ring-wrapper:nth-child(3) {
   grid-column: 1 / -1;
   justify-self: center;
-  margin-top: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(0.5rem, 2vw, 1rem);
 }
 
 /* Ring Wrapper - Individual ring container */
