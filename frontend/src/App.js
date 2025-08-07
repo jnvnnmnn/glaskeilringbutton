@@ -96,7 +96,7 @@ const RingButtons = () => {
               <defs>
                 <path 
                   id={`circlePath${ring.id}`} 
-                  d="M300,300 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" 
+                  d="M300,300 m-115,0 a115,115 0 1,1 230,0 a115,115 0 1,1 -230,0" 
                 />
               </defs>
               <circle className="outer-ring" cx="300" cy="300" r="130" />
