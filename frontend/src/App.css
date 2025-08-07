@@ -194,7 +194,7 @@
 @media screen and (max-width: 768px) and (min-width: 481px) {
   .ring-grid {
     grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 3rem);
+    gap: clamp(1rem, 3vw, 1.5rem);
   }
   
   .ring-wrapper {
@@ -206,7 +206,7 @@
   }
   
   .ring-wrapper:nth-child(3) {
-    margin-top: clamp(1rem, 3vw, 2rem);
+    margin-top: clamp(-1rem, -2vw, -0.5rem);
   }
   
   .center-text {
