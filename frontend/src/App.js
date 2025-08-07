@@ -11,9 +11,9 @@ const RingButtons = () => {
   const [autoAnimationIndex, setAutoAnimationIndex] = useState(null);
 
   const ringData = [
-    { id: 1, text: "Konstruktion &\nEntwicklung" },
-    { id: 2, text: "Fertigungsmöglichkeiten" },
-    { id: 3, text: "Portfolio" }
+    { id: 1, text: "KONSTRUKTION &\nENTWICKLUNG" },
+    { id: 2, text: "FERTIGUNGSMÖGLICHKEITEN" },
+    { id: 3, text: "PORTFOLIO" }
   ];
 
   const triggerAutoAnimation = useCallback(() => {
