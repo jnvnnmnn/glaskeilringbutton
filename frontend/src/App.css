@@ -49,8 +49,16 @@
   z-index: 1;
   position: relative;
   
-  /* Desktop: 3 columns */
-  grid-template-columns: repeat(3, 1fr);
+  /* Desktop: Triangle layout - 2 on top, 1 centered below */
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+}
+
+/* Position the third ring in the center of second row */
+.ring-wrapper:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: clamp(1rem, 3vw, 2rem);
 }
 
 /* Ring Wrapper - Individual ring container */
